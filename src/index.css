@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #f0f4ff;
+    color: #0a1628;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  /* ── Buttons ──────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2.5 bg-gradient-to-r from-blue-600 to-blue-700
+           text-white font-bold px-7 py-3.5 rounded-2xl shadow-lg shadow-blue-600/30
+           transition-all duration-300 hover:from-blue-500 hover:to-blue-600
+           hover:shadow-blue-500/50 hover:scale-105 active:scale-95;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 border-2 border-white/30 text-white
+           font-semibold px-7 py-3.5 rounded-2xl backdrop-blur-sm
+           transition-all duration-300 hover:bg-white/15 hover:border-white/50 active:scale-95;
+  }
+  .btn-navy {
+    @apply inline-flex items-center gap-2 bg-[#0a1628] text-white font-semibold
+           px-5 py-2.5 rounded-xl transition-all duration-200
+           hover:bg-[#1a2f4a] active:scale-95;
+  }
+
+  /* ── Nav ──────────────────────────────────────────────── */
+  .nav-item {
+    @apply flex items-center gap-2 text-slate-500 text-sm font-medium px-4 py-2
+           rounded-xl transition-all duration-200 hover:text-[#0a1628] hover:bg-slate-50;
+  }
+  .nav-item-active {
+    @apply flex items-center gap-2 text-[#0a1628] text-sm font-semibold px-4 py-2
+           rounded-xl bg-blue-50 border border-blue-200 text-blue-700;
+  }
+
+  /* ── Cards ────────────────────────────────────────────── */
+  .activity-card {
+    @apply relative overflow-hidden rounded-2xl cursor-pointer bg-white
+           shadow-md border border-white/80
+           transition-all duration-350 hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-900/15;
+  }
+
+  /* ── Filter pills ─────────────────────────────────────── */
+  .pill {
+    @apply flex items-center gap-2 whitespace-nowrap px-4 py-2 rounded-xl
+           text-sm font-semibold transition-all duration-200 flex-shrink-0;
+  }
+  .pill-active {
+    @apply bg-[#0a1628] text-white shadow-md;
+  }
+  .pill-idle {
+    @apply bg-white text-slate-600 border border-slate-200
+           hover:border-blue-300 hover:text-blue-700 hover:bg-blue-50;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide { -ms-overflow-style:none; scrollbar-width:none; }
+  .scrollbar-hide::-webkit-scrollbar { display:none; }
+
+  .glass {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.22);
+  }
+
+  .text-gradient-blue {
+    background: linear-gradient(135deg, #93c5fd, #60a5fa, #2563eb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .duration-350 { transition-duration: 350ms; }
+}
